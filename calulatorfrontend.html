@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: bisque;
+        }
+        #boxes{
+            height: 700px;
+            width: 400px;
+            background-color: brown;
+            border-radius: 10px ;
+            padding-top: 1px;
+        }
+        #text{
+            color: antiquewhite;
+        }
+        #val1{
+            width: 300px;
+            height: 40px;
+            background-color: rgb(213, 208, 201);
+            border-radius: 10px;
+        }
+        #val2{
+            width: 300px;
+            height: 40px;
+            background-color: rgb(209, 195, 195);
+            border-radius: 10px;
+        }
+        #add{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #sub{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #mul{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #div{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+    
+        }
+        #one{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #two{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #three{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #four{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #five{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #six{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #seven{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #eight{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #nine{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #zero{
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(252, 126, 149);
+        }
+        #output{
+            text-align: left;
+            color: antiquewhite;
+            font-size: x-large;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <div id="boxes">
+        <h1 id="output">
+             &nbsp;&nbsp;&nbsp;Result : 
+        </h1>
+        <h1 id="text">Calculator</h1>
+        <br>
+        <input type="text" id="val1" onclick="activeInput='val1'" placeholder="enter first nunmber"></input>
+        <br>
+        <br>
+        <input type="text" id="val2" onclick="activeInput='val2'" placeholder="enter second number"></input>
+        <br>
+        <br>
+        <br>
+        <br>
+        <table>
+            <tr>
+                <th><button id="add" onclick="getoperator('+')">add</button>&nbsp;&nbsp;</th>
+                <th><button id="sub" onclick="getoperator('-')">sub</button>&nbsp;&nbsp;</th>
+                <th><button id="mul" onclick="getoperator('*')">mul</button>&nbsp;&nbsp;</th>
+                <th>    <button id="div" onclick="getoperator('/')">div</button>&nbsp;&nbsp;</th>
+            </tr>
+            </table>
+            <br>
+            <table>
+            <tr>
+                <th><button id="one" onclick="entervalue('1')">1</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="two" onclick="entervalue('2')">2</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="three" onclick="entervalue('3')">3</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+            </tr>
+            <tr>
+                <th><button id="four" onclick="entervalue('4')">4</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="five" onclick="entervalue('5')">5</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="six" onclick="entervalue('6')">6</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+            </tr>
+            <tr>
+                <th><button id="seven" onclick="entervalue('7')">7</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="eight" onclick="entervalue('8')">8</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th><button id="nine" onclick="entervalue('9')">9</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+            </tr>
+             <tr>
+                <th></th>
+                <th><button id="zero" onclick="entervalue('0')">0</button>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    </center>
+    <script>
+        let activeInput="";
+        function entervalue(number1){
+            document.getElementById(activeInput).value+=number1;
+               }
+        function getoperator(operator){
+                  
+                  let num1= document.getElementById("val1").value;
+                  let num2= document.getElementById("val2").value;
+
+                  let a=parseInt(num1);
+                  let b=parseInt(num2);
+                  let result=0;
+
+                  switch(operator){
+                    case '+':
+                        result= a+b;
+                        break;
+                    case '-':
+                        result= a-b;
+                        break;
+                    case '*':
+                        result= a*b;
+                        break;
+                    case '/':
+                        if (b!=0){
+                        result= a/b; 
+                        }     
+                        else{
+                            result="indefinite value"
+                        }  
+                        break;
+                  }
+                
+                  document.getElementById("output").innerHTML=" ‎ ‎ ‎ "+"Result : "+result
+
+        }
+    </script>
+</body>
+</html>
